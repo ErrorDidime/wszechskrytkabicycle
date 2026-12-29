@@ -1,0 +1,280 @@
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&display=swap');
+
+.pbf-box-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 550px;
+  min-height: 620px;
+  margin: 20px auto;
+  background: transparent;
+  border: none;
+  overflow: visible;
+  user-select: none;
+  box-sizing: border-box;
+
+  --img-box: url('https://cdn.jsdelivr.net/gh/TWOJ_USER/TWOJE_REPO@BRANCH/assets/box.png');
+  --img-card-front: url('https://cdn.jsdelivr.net/gh/TWOJ_USER/TWOJE_REPO@BRANCH/assets/card-front.png');
+  --img-bell: url('https://cdn.jsdelivr.net/gh/TWOJ_USER/TWOJE_REPO@BRANCH/assets/bell.png');
+}
+
+.pbf-toggle {
+  display: none;
+}
+
+/* --- PUDEŁKO (U GÓRY) --- */
+.pbf-box-label {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 210px;
+  height: 150px;
+  cursor: pointer;
+  z-index: 30;
+  transition: transform 0.35s ease;
+}
+
+.pbf-box-label:hover {
+  transform: translateX(-50%) scale(1.03);
+}
+
+.pbf-box-closed,
+.pbf-box-open {
+  position: absolute;
+  inset: 0;
+  background-image: var(--img-box);
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.55));
+  transition: opacity 0.3s ease, filter 0.3s ease;
+}
+
+.pbf-box-open {
+  opacity: 0;
+  filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.65)) brightness(1.05);
+}
+
+.pbf-toggle[id$="-box"]:checked ~ .pbf-box-label .pbf-box-closed { opacity: 0; }
+.pbf-toggle[id$="-box"]:checked ~ .pbf-box-label .pbf-box-open { opacity: 1; }
+
+/* --- DZWONECZEK (WYPADA RAZEM Z KARTAMI) --- */
+.pbf-bell {
+  position: absolute;
+  top: 90px;
+  left: 50%;
+  margin-left: -30px;
+  width: 60px;
+  height: 60px;
+  cursor: pointer;
+  z-index: 15;
+  background-image: var(--img-bell);
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.5));
+  transform-origin: top center;
+
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(0, 0) scale(0.3) rotate(0deg);
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+}
+
+.pbf-toggle[id$="-box"]:checked ~ .pbf-bell {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(165px, 125px) scale(1) rotate(18deg);
+  transition-delay: 0.1s;
+}
+
+.pbf-bell-sound {
+  position: absolute;
+  top: 190px;
+  left: 50%;
+  margin-left: 135px;
+  font-family: 'Caveat', cursive;
+  font-size: 20px;
+  color: #ffe28a;
+  opacity: 0;
+  pointer-events: none;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+  z-index: 40;
+}
+
+.pbf-toggle[id$="-bell"]:checked ~ .pbf-bell {
+  animation: pbf-ring 0.6s ease-in-out;
+}
+.pbf-toggle[id$="-bell"]:checked ~ .pbf-bell-sound {
+  animation: pbf-fade-sound 1.2s ease-out forwards;
+}
+
+@keyframes pbf-ring {
+  0%, 100% { transform: translate(165px, 125px) rotate(18deg); }
+  20% { transform: translate(165px, 125px) rotate(36deg); }
+  40% { transform: translate(165px, 125px) rotate(0deg); }
+  60% { transform: translate(165px, 125px) rotate(28deg); }
+  80% { transform: translate(165px, 125px) rotate(8deg); }
+}
+
+@keyframes pbf-fade-sound {
+  0% { opacity: 0; transform: translateY(6px); }
+  25% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-16px); }
+}
+
+/* --- KARTY (OBRÓT 3D) --- */
+.pbf-card-wrap {
+  position: absolute;
+  top: 90px;
+  left: 50%;
+  width: 175px;
+  height: 245px;
+  margin-left: -87.5px;
+  perspective: 1000px;
+
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(0, 0) scale(0.25) rotate(0deg);
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+}
+
+.pbf-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+}
+
+.pbf-card-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  box-sizing: border-box;
+  cursor: pointer;
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.5));
+}
+
+.pbf-card-front {
+  background-image: var(--img-card-front);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  padding: 24px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-family: 'Caveat', cursive;
+  font-size: 22px;
+  line-height: 1.25;
+  color: #241911;
+  overflow-y: auto;
+  user-select: text;
+}
+
+.pbf-card-back {
+  transform: rotateY(180deg);
+  background: #2c1618 center / cover no-repeat;
+  border: 2px solid #b89050;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-family: Georgia, serif;
+  font-size: 13px;
+  color: #e8c98e;
+  padding: 12px;
+}
+
+.pbf-hit {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+}
+.pbf-hit-flip { display: none; }
+
+.pbf-toggle[id$="-box"]:checked ~ .pbf-card-wrap {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.pbf-toggle[id$="-box"]:checked ~ .pbf-card-1 {
+  transform: translate(-135px, 120px) rotate(-24deg);
+  z-index: 6;
+  transition-delay: 0.04s;
+}
+.pbf-toggle[id$="-box"]:checked ~ .pbf-card-2 {
+  transform: translate(15px, 165px) rotate(13deg);
+  z-index: 8;
+  transition-delay: 0.11s;
+}
+.pbf-toggle[id$="-box"]:checked ~ .pbf-card-3 {
+  transform: translate(120px, 240px) rotate(-31deg);
+  z-index: 5;
+  transition-delay: 0.17s;
+}
+.pbf-toggle[id$="-box"]:checked ~ .pbf-card-4 {
+  transform: translate(-75px, 265px) rotate(22deg);
+  z-index: 7;
+  transition-delay: 0.22s;
+}
+
+/* Podnoszenie karty */
+.pbf-toggle[id$="-c1-open"]:checked ~ .pbf-card-1,
+.pbf-toggle[id$="-c2-open"]:checked ~ .pbf-card-2,
+.pbf-toggle[id$="-c3-open"]:checked ~ .pbf-card-3,
+.pbf-toggle[id$="-c4-open"]:checked ~ .pbf-card-4 {
+  transform: translate(0, 175px) scale(1.28) rotate(0deg) !important;
+  z-index: 60 !important;
+  transition-delay: 0s !important;
+}
+
+/* Przełączenie na kliknięcie obrotu po podniesieniu */
+.pbf-toggle[id$="-c1-open"]:checked ~ .pbf-card-1 .pbf-hit-open,
+.pbf-toggle[id$="-c2-open"]:checked ~ .pbf-card-2 .pbf-hit-open,
+.pbf-toggle[id$="-c3-open"]:checked ~ .pbf-card-3 .pbf-hit-open,
+.pbf-toggle[id$="-c4-open"]:checked ~ .pbf-card-4 .pbf-hit-open { display: none; }
+
+.pbf-toggle[id$="-c1-open"]:checked ~ .pbf-card-1 .pbf-hit-flip,
+.pbf-toggle[id$="-c2-open"]:checked ~ .pbf-card-2 .pbf-hit-flip,
+.pbf-toggle[id$="-c3-open"]:checked ~ .pbf-card-3 .pbf-hit-flip,
+.pbf-toggle[id$="-c4-open"]:checked ~ .pbf-card-4 .pbf-hit-flip { display: block; }
+
+/* Obrót 3D */
+.pbf-toggle[id$="-c1-flip"]:checked ~ .pbf-card-1 .pbf-card-inner,
+.pbf-toggle[id$="-c2-flip"]:checked ~ .pbf-card-2 .pbf-card-inner,
+.pbf-toggle[id$="-c3-flip"]:checked ~ .pbf-card-3 .pbf-card-inner,
+.pbf-toggle[id$="-c4-flip"]:checked ~ .pbf-card-4 .pbf-card-inner {
+  transform: rotateY(180deg);
+}
+
+.pbf-close-card {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  width: 22px;
+  height: 22px;
+  line-height: 20px;
+  text-align: center;
+  font-family: sans-serif;
+  font-size: 13px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 5;
+  transition: opacity 0.2s ease;
+}
+
+.pbf-toggle[id$="-c1-open"]:checked ~ .pbf-card-1 .pbf-close-card,
+.pbf-toggle[id$="-c2-open"]:checked ~ .pbf-card-2 .pbf-close-card,
+.pbf-toggle[id$="-c3-open"]:checked ~ .pbf-card-3 .pbf-close-card,
+.pbf-toggle[id$="-c4-open"]:checked ~ .pbf-card-4 .pbf-close-card {
+  opacity: 1;
+  pointer-events: auto;
+}
