@@ -12,9 +12,9 @@
   user-select: none;
   box-sizing: border-box;
 
-  --img-box: url('https://cdn.jsdelivr.net/gh/TWOJ_USER/TWOJE_REPO@BRANCH/assets/box.png');
-  --img-card-front: url('https://cdn.jsdelivr.net/gh/TWOJ_USER/TWOJE_REPO@BRANCH/assets/card-front.png');
-  --img-bell: url('https://cdn.jsdelivr.net/gh/TWOJ_USER/TWOJE_REPO@BRANCH/assets/bell.png');
+  --img-box: url('pudełko.png');
+  --img-card-front: url('karta.png');
+  --img-bell: url('dzwoneczek.png');
 }
 
 .pbf-toggle {
@@ -176,18 +176,68 @@
 
 .pbf-card-back {
   transform: rotateY(180deg);
-  background: #2c1618 center / cover no-repeat;
-  border: 2px solid #b89050;
-  border-radius: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  font-family: Georgia, serif;
-  font-size: 13px;
-  color: #e8c98e;
-  padding: 12px;
+  background-color: transparent;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  background-position: center;
+  border: none;
 }
+
+/* --- 54 REWERSY: k (1).png - k (54).png --- */
+.pbf-back-1  { background-image: url('k (1).png'); }
+.pbf-back-2  { background-image: url('k (2).png'); }
+.pbf-back-3  { background-image: url('k (3).png'); }
+.pbf-back-4  { background-image: url('k (4).png'); }
+.pbf-back-5  { background-image: url('k (5).png'); }
+.pbf-back-6  { background-image: url('k (6).png'); }
+.pbf-back-7  { background-image: url('k (7).png'); }
+.pbf-back-8  { background-image: url('k (8).png'); }
+.pbf-back-9  { background-image: url('k (9).png'); }
+.pbf-back-10 { background-image: url('k (10).png'); }
+.pbf-back-11 { background-image: url('k (11).png'); }
+.pbf-back-12 { background-image: url('k (12).png'); }
+.pbf-back-13 { background-image: url('k (13).png'); }
+.pbf-back-14 { background-image: url('k (14).png'); }
+.pbf-back-15 { background-image: url('k (15).png'); }
+.pbf-back-16 { background-image: url('k (16).png'); }
+.pbf-back-17 { background-image: url('k (17).png'); }
+.pbf-back-18 { background-image: url('k (18).png'); }
+.pbf-back-19 { background-image: url('k (19).png'); }
+.pbf-back-20 { background-image: url('k (20).png'); }
+.pbf-back-21 { background-image: url('k (21).png'); }
+.pbf-back-22 { background-image: url('k (22).png'); }
+.pbf-back-23 { background-image: url('k (23).png'); }
+.pbf-back-24 { background-image: url('k (24).png'); }
+.pbf-back-25 { background-image: url('k (25).png'); }
+.pbf-back-26 { background-image: url('k (26).png'); }
+.pbf-back-27 { background-image: url('k (27).png'); }
+.pbf-back-28 { background-image: url('k (28).png'); }
+.pbf-back-29 { background-image: url('k (29).png'); }
+.pbf-back-30 { background-image: url('k (30).png'); }
+.pbf-back-31 { background-image: url('k (31).png'); }
+.pbf-back-32 { background-image: url('k (32).png'); }
+.pbf-back-33 { background-image: url('k (33).png'); }
+.pbf-back-34 { background-image: url('k (34).png'); }
+.pbf-back-35 { background-image: url('k (35).png'); }
+.pbf-back-36 { background-image: url('k (36).png'); }
+.pbf-back-37 { background-image: url('k (37).png'); }
+.pbf-back-38 { background-image: url('k (38).png'); }
+.pbf-back-39 { background-image: url('k (39).png'); }
+.pbf-back-40 { background-image: url('k (40).png'); }
+.pbf-back-41 { background-image: url('k (41).png'); }
+.pbf-back-42 { background-image: url('k (42).png'); }
+.pbf-back-43 { background-image: url('k (43).png'); }
+.pbf-back-44 { background-image: url('k (44).png'); }
+.pbf-back-45 { background-image: url('k (45).png'); }
+.pbf-back-46 { background-image: url('k (46).png'); }
+.pbf-back-47 { background-image: url('k (47).png'); }
+.pbf-back-48 { background-image: url('k (48).png'); }
+.pbf-back-49 { background-image: url('k (49).png'); }
+.pbf-back-50 { background-image: url('k (50).png'); }
+.pbf-back-51 { background-image: url('k (51).png'); }
+.pbf-back-52 { background-image: url('k (52).png'); }
+.pbf-back-53 { background-image: url('k (53).png'); }
+.pbf-back-54 { background-image: url('k (54).png'); }
 
 .pbf-hit {
   position: absolute;
