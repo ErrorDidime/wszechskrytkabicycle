@@ -4,7 +4,7 @@
   position: relative;
   width: 100%;
   max-width: 550px;
-  min-height: 820px;
+  min-height: 920px;
   margin: 20px auto;
   background: transparent;
   border: none;
@@ -93,7 +93,7 @@
   top: 190px;
   left: 50%;
   margin-left: 135px;
-  font-family: 'Caveat', cursive;
+  font-family: 'Caveat', 'Segoe Script', 'Bradley Hand', cursive;
   font-size: 20px;
   color: #ffe28a;
   opacity: 0;
@@ -131,12 +131,13 @@
   width: 175px;
   height: 245px;
   margin-left: -87.5px;
-  perspective: 1000px;
+  perspective: 1200px;
 
   opacity: 0;
   pointer-events: none;
   transform: translate(0, 0) scale(0.25) rotate(0deg);
   transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+  will-change: transform;
 }
 
 .pbf-card-inner {
@@ -152,6 +153,7 @@
   inset: 0;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
+  transform-style: flat;
   box-sizing: border-box;
   cursor: pointer;
   filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.5));
@@ -159,6 +161,7 @@
 
 .pbf-card-front {
   position: relative;
+  transform: rotateY(0deg);
   background-image: var(--img-card-front);
   background-size: 100% 100%;
   background-repeat: no-repeat;
@@ -171,26 +174,23 @@
 
 .pbf-card-text {
   position: absolute;
-  top: 26px;
-  right: 20px;
-  bottom: 26px;
-  left: 20px;
+  inset: 26px 18px;
   display: flex;
   align-items: center;
   justify-content: center;
   text-align: center;
-  font-family: 'Caveat', cursive;
-  font-size: 22px;
+  font-family: 'Caveat', 'Segoe Script', 'Bradley Hand', cursive;
+  font-size: 21px;
   font-weight: 700;
   font-synthesis: none;
   line-height: 0.98;
-  color: #1c120c;
+  color: #090909;
   text-shadow:
-    0 0 6px rgba(255, 255, 255, 0.95),
-    0 0 12px rgba(255, 255, 255, 0.85),
-    0 1px 2px rgba(255, 255, 255, 0.9);
+    0 0 4px rgba(255, 255, 255, 0.95),
+    0 0 9px rgba(255, 255, 255, 0.8);
   user-select: text;
   pointer-events: none;
+  z-index: 2;
 }
 
 .pbf-card-back {
@@ -262,24 +262,25 @@
   position: absolute;
   inset: 0;
   cursor: pointer;
+  z-index: 3;
 }
 .pbf-hit-flip { display: none; }
 
-/* Rozrzut 1-10 kart po otwarciu pudełka */
+/* Rozrzut 1-10 kart po otwarciu pudełka (rozciągnięty w pionie) */
 .pbf-toggle[id$="-box"]:checked ~ .pbf-card-wrap {
   opacity: 1;
   pointer-events: auto;
 }
-.pbf-toggle[id$="-box"]:checked ~ .pbf-card-1  { transform: translate(-145px, 115px) rotate(-22deg); z-index: 6;  transition-delay: 0.03s; }
-.pbf-toggle[id$="-box"]:checked ~ .pbf-card-2  { transform: translate(20px,  140px) rotate(14deg);  z-index: 8;  transition-delay: 0.06s; }
-.pbf-toggle[id$="-box"]:checked ~ .pbf-card-3  { transform: translate(140px, 195px) rotate(-29deg); z-index: 5;  transition-delay: 0.09s; }
-.pbf-toggle[id$="-box"]:checked ~ .pbf-card-4  { transform: translate(-95px, 235px) rotate(21deg);  z-index: 7;  transition-delay: 0.12s; }
-.pbf-toggle[id$="-box"]:checked ~ .pbf-card-5  { transform: translate(65px,  285px) rotate(-15deg); z-index: 9;  transition-delay: 0.15s; }
-.pbf-toggle[id$="-box"]:checked ~ .pbf-card-6  { transform: translate(-150px, 345px) rotate(28deg); z-index: 4;  transition-delay: 0.18s; }
-.pbf-toggle[id$="-box"]:checked ~ .pbf-card-7  { transform: translate(5px,   395px) rotate(-9deg);  z-index: 10; transition-delay: 0.21s; }
-.pbf-toggle[id$="-box"]:checked ~ .pbf-card-8  { transform: translate(135px, 430px) rotate(24deg);  z-index: 6;  transition-delay: 0.24s; }
-.pbf-toggle[id$="-box"]:checked ~ .pbf-card-9  { transform: translate(-80px, 495px) rotate(-19deg); z-index: 8;  transition-delay: 0.27s; }
-.pbf-toggle[id$="-box"]:checked ~ .pbf-card-10 { transform: translate(85px,  545px) rotate(11deg);  z-index: 7;  transition-delay: 0.30s; }
+.pbf-toggle[id$="-box"]:checked ~ .pbf-card-1  { transform: translate(-155px, 125px) rotate(-14deg); z-index: 6;  transition-delay: 0.03s; }
+.pbf-toggle[id$="-box"]:checked ~ .pbf-card-2  { transform: translate(25px,  160px) rotate(10deg);  z-index: 8;  transition-delay: 0.06s; }
+.pbf-toggle[id$="-box"]:checked ~ .pbf-card-3  { transform: translate(145px, 245px) rotate(-16deg); z-index: 5;  transition-delay: 0.09s; }
+.pbf-toggle[id$="-box"]:checked ~ .pbf-card-4  { transform: translate(-115px, 315px) rotate(13deg);  z-index: 7;  transition-delay: 0.12s; }
+.pbf-toggle[id$="-box"]:checked ~ .pbf-card-5  { transform: translate(75px,  390px) rotate(-11deg); z-index: 9;  transition-delay: 0.15s; }
+.pbf-toggle[id$="-box"]:checked ~ .pbf-card-6  { transform: translate(-150px, 475px) rotate(15deg);  z-index: 4;  transition-delay: 0.18s; }
+.pbf-toggle[id$="-box"]:checked ~ .pbf-card-7  { transform: translate(15px,  545px) rotate(-7deg);  z-index: 10; transition-delay: 0.21s; }
+.pbf-toggle[id$="-box"]:checked ~ .pbf-card-8  { transform: translate(145px, 615px) rotate(12deg);  z-index: 6;  transition-delay: 0.24s; }
+.pbf-toggle[id$="-box"]:checked ~ .pbf-card-9  { transform: translate(-95px, 690px) rotate(-13deg); z-index: 8;  transition-delay: 0.27s; }
+.pbf-toggle[id$="-box"]:checked ~ .pbf-card-10 { transform: translate(85px,  755px) rotate(9deg);   z-index: 7;  transition-delay: 0.30s; }
 
 /* Podnoszenie karty (1-10) */
 .pbf-toggle[id$="-c1-open"]:checked  ~ .pbf-card-1,
@@ -292,7 +293,7 @@
 .pbf-toggle[id$="-c8-open"]:checked  ~ .pbf-card-8,
 .pbf-toggle[id$="-c9-open"]:checked  ~ .pbf-card-9,
 .pbf-toggle[id$="-c10-open"]:checked ~ .pbf-card-10 {
-  transform: translate(0, 220px) scale(1.28) rotate(0deg) !important;
+  transform: translate(0, 260px) scale(1.22) rotate(0deg) !important;
   z-index: 60 !important;
   transition-delay: 0s !important;
 }
@@ -344,12 +345,12 @@
   font-family: sans-serif;
   font-size: 13px;
   border-radius: 50%;
-  background: rgba(0, 0, 0, 0.55);
+  background: rgba(0, 0, 0, 0.65);
   color: #fff;
   cursor: pointer;
   opacity: 0;
   pointer-events: none;
-  z-index: 5;
+  z-index: 6;
   transition: opacity 0.2s ease;
 }
 
