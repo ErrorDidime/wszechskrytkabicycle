@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&display=swap');
 
 .pbf-box-wrapper {
   position: relative;
@@ -167,9 +167,14 @@
   justify-content: center;
   text-align: center;
   font-family: 'Caveat', cursive;
-  font-size: 20px;
+  font-size: 22px;
+  font-weight: 700;
   line-height: 1.2;
-  color: #241911;
+  color: #1c120c;
+  text-shadow:
+    0 0 6px rgba(255, 255, 255, 0.95),
+    0 0 12px rgba(255, 255, 255, 0.85),
+    0 1px 2px rgba(255, 255, 255, 0.9);
   overflow: hidden;
   scrollbar-width: none;
   user-select: text;
