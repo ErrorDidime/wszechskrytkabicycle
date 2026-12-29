@@ -59,20 +59,21 @@
 .pbf-toggle[id$="-box"]:checked ~ .pbf-box-label .pbf-box-open { opacity: 1; }
 
 /* --- DZWONECZEK (WYPADA RAZEM Z KARTAMI) --- */
+/* Podmień w swoim CSS */
 .pbf-bell {
   position: absolute;
   top: 90px;
   left: 50%;
   margin-left: -30px;
-  width: 60px;
-  height: 60px;
+  width: 68px;
+  height: 68px;
   cursor: pointer;
-  z-index: 15;
+  z-index: 35; /* wyżej niż pudełko i karty w spoczynku */
   background-image: var(--img-bell);
   background-size: contain;
   background-repeat: no-repeat;
   background-position: center;
-  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.5));
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.55));
   transform-origin: top center;
 
   opacity: 0;
@@ -84,43 +85,16 @@
 .pbf-toggle[id$="-box"]:checked ~ .pbf-bell {
   opacity: 1;
   pointer-events: auto;
-  transform: translate(165px, 125px) scale(1) rotate(18deg);
+  transform: translate(135px, 120px) scale(1) rotate(16deg);
   transition-delay: 0.1s;
 }
 
-.pbf-bell-sound {
-  position: absolute;
-  top: 190px;
-  left: 50%;
-  margin-left: 135px;
-  font-family: 'Caveat', cursive;
-  font-size: 20px;
-  color: #ffe28a;
-  opacity: 0;
-  pointer-events: none;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
-  z-index: 40;
-}
-
-.pbf-toggle[id$="-bell"]:checked ~ .pbf-bell {
-  animation: pbf-ring 0.6s ease-in-out;
-}
-.pbf-toggle[id$="-bell"]:checked ~ .pbf-bell-sound {
-  animation: pbf-fade-sound 1.2s ease-out forwards;
-}
-
 @keyframes pbf-ring {
-  0%, 100% { transform: translate(165px, 125px) rotate(18deg); }
-  20% { transform: translate(165px, 125px) rotate(36deg); }
-  40% { transform: translate(165px, 125px) rotate(0deg); }
-  60% { transform: translate(165px, 125px) rotate(28deg); }
-  80% { transform: translate(165px, 125px) rotate(8deg); }
-}
-
-@keyframes pbf-fade-sound {
-  0% { opacity: 0; transform: translateY(6px); }
-  25% { opacity: 1; transform: translateY(0); }
-  100% { opacity: 0; transform: translateY(-16px); }
+  0%, 100% { transform: translate(135px, 120px) rotate(16deg); }
+  20% { transform: translate(135px, 120px) rotate(34deg); }
+  40% { transform: translate(135px, 120px) rotate(-2deg); }
+  60% { transform: translate(135px, 120px) rotate(26deg); }
+  80% { transform: translate(135px, 120px) rotate(8deg); }
 }
 
 /* --- KARTY (OBRÓT 3D) --- */
